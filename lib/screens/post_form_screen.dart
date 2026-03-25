@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:provider/provider.dart';  // ✅ Use Provider pattern
+import 'package:provider/provider.dart';  
 
-// ✅ FIX #1: Correct relative import paths
-import '../data/models/post.dart';              // ✅ Post model
-import '../providers/post_provider.dart';       // ✅ Use PostProvider (not direct DB)
-import '../core/utils/helpers.dart';            // ✅ For UIHelper, ValidationHelper
+import '../data/models/post.dart';            
+import '../providers/post_provider.dart';     
+import '../core/utils/helpers.dart';           
 
 class PostFormScreen extends StatefulWidget {
   final Post? post;
@@ -25,7 +24,6 @@ class _PostFormScreenState extends State<PostFormScreen> {
   @override
   void initState() {
     super.initState();
-    // ✅ Initialize controllers with existing post data (if editing)
     _titleCtrl = TextEditingController(text: widget.post?.title ?? '');
     _contentCtrl = TextEditingController(text: widget.post?.content ?? '');
     _authorCtrl = TextEditingController(text: widget.post?.author ?? '');
@@ -45,7 +43,6 @@ class _PostFormScreenState extends State<PostFormScreen> {
     setState(() => _isSaving = true);
     
     try {
-      // ✅ Create Post object
       final post = Post(
         id: widget.post?.id,
         title: _titleCtrl.text.trim(),
@@ -55,7 +52,6 @@ class _PostFormScreenState extends State<PostFormScreen> {
         updatedAt: widget.post != null ? DateTime.now() : null,
       );
 
-      // ✅ Use PostProvider (not direct DatabaseHelper)
       final provider = context.read<PostProvider>();
       final success = widget.post == null
           ? await provider.createPost(post)
@@ -108,7 +104,6 @@ class _PostFormScreenState extends State<PostFormScreen> {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            // ✅ Title Field
             TextFormField(
               controller: _titleCtrl,
               decoration: InputDecoration(
@@ -123,7 +118,6 @@ class _PostFormScreenState extends State<PostFormScreen> {
             ),
             const SizedBox(height: 16),
             
-            // ✅ Content Field - FIX #2: LucideIcons.alignLeft → LucideIcons.alignLeft or fallback
             TextFormField(
               controller: _contentCtrl,
               decoration: InputDecoration(
@@ -137,8 +131,7 @@ class _PostFormScreenState extends State<PostFormScreen> {
               maxLines: 5,
               validator: (v) => ValidationHelper.validateMinLength(v, 10, 'Content'),
             ),
-            const SizedBox(height: 16),
-            
+            const SizedBox(height: 16),            
             TextFormField(
               controller: _authorCtrl,
               decoration: InputDecoration(
