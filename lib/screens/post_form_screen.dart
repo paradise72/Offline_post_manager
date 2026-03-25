@@ -139,7 +139,6 @@ class _PostFormScreenState extends State<PostFormScreen> {
             ),
             const SizedBox(height: 16),
             
-            // ✅ Author Field
             TextFormField(
               controller: _authorCtrl,
               decoration: InputDecoration(
